@@ -1,0 +1,101 @@
+/* ============================================================
+   CHECKOUT (assinatura dos planos): mesma linguagem visual da landing (.lp)
+   ============================================================ */
+.co { display: none; position: fixed; inset: 0; z-index: 500; overflow-y: auto; background: #F7F8FA; color: #1A1B22; font-family: 'Archivo', Arial, sans-serif; font-size: 16px; line-height: 1.5; }
+body[data-screen="checkout"] #screen-checkout { display: block; }
+.co *, .co *::before, .co *::after { box-sizing: border-box; }
+.co h1, .co h2, .co h3 { margin: 0; line-height: 1.15; letter-spacing: -.02em; }
+.co p { margin: 0; }
+.co [hidden] { display: none !important; }
+
+.co-nav { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 16px; padding: 12px 24px; background: #111; }
+.co-back { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; color: #CFCFD6; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; padding: 6px 0; transition: color .15s; }
+.co-back:hover { color: #fff; }
+.co-back:focus-visible, .co-pay:focus-visible, .co-method input:focus-visible + .co-method-body { outline: 3px solid #F5A800; outline-offset: 2px; }
+.co-logo { height: 34px; width: auto; margin-left: auto; display: block; }
+
+.co-wrap { max-width: 1040px; margin: 0 auto; padding: 36px 20px 40px; }
+.co-title { font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; margin-bottom: 28px; }
+.co-grid { display: grid; grid-template-columns: 1fr 360px; gap: 24px; align-items: start; }
+
+.co-card { background: #fff; border: 1px solid #E0E2E8; border-radius: 10px; padding: 26px; transition: box-shadow .2s; }
+.co-card + .co-card { margin-top: 20px; }
+.co-card:hover { box-shadow: 0 6px 20px rgba(26,27,34,.06); }
+.co-card h2 { font-size: 1.15rem; font-weight: 800; margin-bottom: 16px; }
+
+/* métodos de pagamento */
+.co-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.co-method { position: relative; cursor: pointer; display: block; }
+.co-method input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.co-method-body { display: flex; flex-direction: column; gap: 12px; height: 100%; padding: 16px; border: 1.5px solid #E0E2E8; border-radius: 10px; transition: border-color .18s, box-shadow .18s, background .18s; }
+.co-method:hover .co-method-body { border-color: #C4C7D2; }
+.co-method input:checked + .co-method-body { border-color: #1A1B22; background: #FAFAFB; box-shadow: inset 0 0 0 1px #1A1B22; }
+.co-method input:disabled + .co-method-body { opacity: .5; cursor: not-allowed; }
+.co-method-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.co-method-name { font-weight: 700; font-size: 15px; }
+.co-method-hint { font-size: 13px; color: #6B7080; }
+.co-method-logos { display: flex; align-items: center; gap: 10px; min-height: 24px; }
+.co-method-logos img, .co-method-logos svg { height: 22px; width: auto; display: block; }
+.co-ic { width: 22px; height: 22px; color: #1A1B22; flex: none; }
+.co-radio { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #C4C7D2; display: inline-flex; align-items: center; justify-content: center; flex: none; transition: all .18s; }
+.co-method input:checked + .co-method-body .co-radio { background: #1A1B22; border-color: #1A1B22; box-shadow: inset 0 0 0 4px #fff; }
+
+/* área dinâmica do método */
+.co-panel { animation: co-in .22s ease; }
+@keyframes co-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.co-panel > p { font-size: 15px; color: #5A5E6E; line-height: 1.6; }
+.co-box { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 26px 20px; margin: 16px 0; border: 1.5px dashed #D3D6DE; border-radius: 10px; color: #6B7080; font-size: 14px; background: #FAFAFB; }
+.co-box .co-ic { width: 34px; height: 34px; color: #9BA0AE; }
+.co-brands { display: flex; gap: 12px; align-items: center; margin-bottom: 4px; }
+.co-brands img { height: 24px; width: auto; display: block; }
+.co-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+.co-field { display: flex; flex-direction: column; gap: 6px; }
+.co-field.full { grid-column: 1 / -1; }
+.co-field label { font-size: 13px; font-weight: 700; }
+.co-field input { font: inherit; font-size: 15px; color: #1A1B22; background: #fff; border: 1.5px solid #D3D6DE; border-radius: 6px; padding: 10px 12px; width: 100%; transition: border-color .18s, box-shadow .18s; }
+.co-field input:focus { outline: none; border-color: #1A1B22; box-shadow: 0 0 0 3px rgba(26,27,34,.08); }
+.co-field input.invalid { border-color: #C62828; }
+.co-note { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6B7080; margin-top: 16px; }
+.co-note .co-ic { width: 16px; height: 16px; color: #6B7080; }
+
+/* resumo do plano */
+.co-summary { position: sticky; top: 84px; }
+.co-plan-tag { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .1em; padding: 4px 10px; border-radius: 99px; background: #1A1B22; color: #fff; }
+.co-plan-name { font-size: 1.6rem; font-weight: 900; margin: 12px 0 4px; }
+.co-plan-desc { font-size: 14px; color: #5A5E6E; }
+.co-ticks { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 8px; }
+.co-ticks li { position: relative; padding-left: 26px; font-size: 14px; color: #3D4150; }
+.co-ticks li::before { content: ''; position: absolute; left: 0; top: 2px; width: 16px; height: 16px; background: #1E8A4A; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M20 6 9 17l-5-5%22 /%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M20 6 9 17l-5-5%22 /%3E%3C/svg%3E") center / contain no-repeat; }
+.co-divider { height: 1px; background: #E0E2E8; margin: 20px 0; }
+.co-row { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; color: #5A5E6E; }
+.co-row strong { color: #1A1B22; font-weight: 700; }
+.co-total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 14px; }
+.co-total span { font-weight: 700; }
+.co-total strong { font-size: 1.9rem; font-weight: 900; letter-spacing: -.03em; }
+.co-total-note { font-size: 13px; color: #6B7080; text-align: right; margin-top: 4px; }
+.co-pay { width: 100%; margin-top: 22px; font: inherit; font-size: 16px; font-weight: 700; padding: 14px 18px; border: 0; border-radius: 6px; background: #FF4500; color: #fff; cursor: pointer; transition: background .15s, transform .15s; }
+.co-pay:hover { background: #E03C00; }
+.co-pay:active { transform: translateY(1px); }
+.co-pay:disabled { opacity: .6; cursor: default; }
+.co-status { margin-top: 12px; font-size: 14px; line-height: 1.5; }
+.co-status:empty { display: none; }
+.co-status.info { color: #5A5E6E; }
+.co-status.error { color: #C62828; }
+.co-status.success { color: #17663A; }
+.co-secure { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 16px; font-size: 13px; color: #6B7080; }
+.co-secure .co-ic { width: 16px; height: 16px; color: #1E8A4A; }
+.co-foot { text-align: center; font-size: 13px; color: #6B7080; padding: 0 20px 32px; }
+
+@media (max-width: 880px) {
+  .co-grid { grid-template-columns: 1fr; }
+  .co-summary { position: static; order: -1; }
+}
+@media (max-width: 560px) {
+  .co-nav { padding: 10px 16px; }
+  .co-wrap { padding: 24px 14px 32px; }
+  .co-card { padding: 20px; }
+  .co-title { margin-bottom: 20px; }
+  .co-methods { grid-template-columns: 1fr; }
+  .co-fields { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .co-panel, .co-card, .co-method-body, .co-pay { animation: none; transition: none; } }

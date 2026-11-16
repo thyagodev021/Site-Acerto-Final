@@ -1,0 +1,27 @@
+/* ============================================================
+   PERFIL: visualização e edição direta dos dados da conta
+   ============================================================ */
+.profile-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid var(--border); }
+.profile-avatar { width: 56px; height: 56px; border-radius: 50%; background: var(--primary); color: #1A1B22; display: flex; align-items: center; justify-content: center; flex: none; }
+.profile-avatar .ic { width: 24px; height: 24px; }
+.profile-info { flex: 1; min-width: 0; }
+.profile-name { font-size: var(--fs-lg); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.profile-sub { font-size: var(--fs-sm); color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.profile-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.profile-actions [hidden] { display: none !important; }
+.pf-field input:disabled { background: transparent; border-color: transparent; color: var(--text); padding-left: 0; padding-right: 0; opacity: 1; cursor: default; }
+.pf-field input:disabled::placeholder { color: var(--text-muted); }
+.pf-err { display: block; color: var(--danger); font-size: 12px; margin-top: 4px; }
+.pf-err:empty { display: none; }
+.profile-card.editing .pf-field input:not(:disabled) { border-color: var(--border); }
+@media (max-width: 480px) {
+  .profile-actions { width: 100%; }
+  .profile-actions .btn { flex: 1; justify-content: center; }
+}
+
+/* Preferências */
+.pref-card { margin-top: 16px; }
+.pref-title { font-size: var(--fs-lg); font-weight: 700; margin-bottom: 14px; }
+.pref-card select { width: 100%; padding: 10px 12px; font: inherit; font-size: var(--fs-base); color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; }
+.pref-card select:focus { outline: none; border-color: var(--text-muted); }
+.pf-hint { display: block; color: var(--text-muted); font-size: var(--fs-sm); margin-top: 6px; }

@@ -1,0 +1,22 @@
+/* ---- Contato por WhatsApp, status e novo item na lista ---- */
+.status-cell { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn-wa { display: inline-flex; align-items: center; gap: 6px; background: #25D366; color: #0B3D1E; font-weight: 700; white-space: nowrap; }
+.btn-wa:hover { background: #1FB858; }
+.btn-wa svg { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; }
+.row-new { animation: rowflash 2.4s ease-out; }
+@keyframes rowflash { from { background: rgba(245,168,0,.35); } to { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .row-new { animation: none; } }
+
+.back-btn { margin-bottom: 14px; min-height: 40px; padding: 8px 16px; font-size: var(--fs-base); }
+
+/* Status em alto contraste */
+
+/* Pagamento (modal), estados vazios e telas pequenas */
+.modal-ov { position: fixed; inset: 0; z-index: 900; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0,0,0,.55); }
+.modal-ov[hidden] { display: none; }
+.modal-card { width: 100%; max-width: 440px; max-height: 92vh; overflow-y: auto; }
+.modal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.empty-note { width: 100%; padding: 24px 8px; text-align: center; color: var(--text-muted); font-size: var(--fs-sm); }
+.cell-sub { display: block; font-size: var(--fs-sm); color: var(--text-muted); }
+@media (max-width: 640px) { .dash-grid { grid-template-columns: 1fr !important; } .modal-actions .btn { flex: 1 1 100%; } }
+

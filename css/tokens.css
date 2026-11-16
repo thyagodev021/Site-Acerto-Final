@@ -1,0 +1,48 @@
+/* ============================================================
+   TOKENS / VARIÁVEIS — tema padrão (claro)
+   ============================================================ */
+:root {
+  --primary:       #F5A800;
+  --primary-dark:  #D48A00;
+  --primary-light: #FFD060;
+  --accent:        #E85B00;
+  --bg:            #F7F8FA;
+  --surface:       #FFFFFF;
+  --surface2:      #F0F1F4;
+  --border:        #E0E2E8;
+  --text:          #1A1B22;
+  --text-muted:    #6B7080;
+  --text-inv:      #FFFFFF;
+  --danger:        #D63636;
+  --success:       #1E8A4A;
+  --warning:       #E07B00;
+  --sidebar-bg:    #1A1B22;
+  --sidebar-text:  #D4D6DF;
+  --sidebar-hover: rgba(245,168,0,.12);
+  --sidebar-active:#F5A800;
+  --header-bg:     #1A1B22;
+  --header-text:   #FFFFFF;
+  --card-shadow:   0 2px 8px rgba(0,0,0,.08);
+
+  --fs-base: 15px;
+  --fs-sm:   13px;
+  --fs-lg:   17px;
+  --fs-xl:   22px;
+  --fs-2xl:  28px;
+}
+
+
+
+/* ---- TEMA ESCURO (preferência salva por conta; aplicado no painel) ---- */
+body[data-theme="dark"] {
+  --bg:          #0F1014;
+  --surface:     #181A21;
+  --surface2:    #20232C;
+  --border:      #2E323D;
+  --text:        #ECEEF3;
+  --text-muted:  #9BA1B0;
+  --sidebar-bg:  #0B0C10;
+  --header-bg:   #0B0C10;
+  --card-shadow: 0 2px 10px rgba(0,0,0,.45);
+  color-scheme: dark;
+}

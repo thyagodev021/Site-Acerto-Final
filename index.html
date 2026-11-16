@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<script src="js/storage-fallback.js"></script>
+<script src="js/storage.js"></script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- Política de segurança de conteúdo: só carrega scripts/estilos do próprio site e as fontes do Google.
+     Ao ligar o Supabase, acrescente o endereço dele em connect-src (ex.: https://SEU-PROJETO.supabase.co). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Acerto: controle de fiado para a sua loja</title>
+<meta name="description" content="Sistema para lojas controlarem o fiado: cadastre clientes, registre quanto cada um deve e veja o total a receber. Planos a partir de R$ 24,90 por mês.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/auth.css">
+<link rel="stylesheet" href="css/extras.css">
+<link rel="stylesheet" href="css/icons.css">
+<link rel="stylesheet" href="css/shortcuts.css">
+<link rel="stylesheet" href="css/landing.css">
+<link rel="stylesheet" href="css/profile.css">
+<link rel="stylesheet" href="css/checkout.css">
+<link rel="stylesheet" href="css/access.css">
+<link rel="stylesheet" href="css/reports.css">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+<link rel="manifest" href="assets/favicon/site.webmanifest">
+<meta name="theme-color" content="#1A1B22">
+</head>
+<body data-screen="landing">
+
+
+<!-- =========================================================
+     TELA: LANDING (página de apresentação - primeira tela do site)
+     Preços: edite na seção id="lp-planos"
+     ========================================================= -->
+<div class="lp" id="screen-landing" aria-label="Apresentação do Acerto">
+  <header class="lp-nav">
+    <img src="assets/img/logo.png" alt="Acerto" class="lp-logo">
+    <nav aria-label="Seções da página">
+      <a href="#lp-recursos">Recursos</a><a href="#lp-como">Como funciona</a><a href="#lp-planos">Planos</a><a href="#lp-faq">Dúvidas</a>
+    </nav>
+    <div class="lp-nav-cta">
+      <span data-a11y-slot="header"></span>
+      <button type="button" class="lp-btn lp-btn-ghost" data-goto="login">Entrar</button>
+      <button type="button" class="lp-btn lp-btn-main" data-goto="signup">Criar conta</button>
+    </div>
+  </header>
+
+  <section class="lp-hero">
+    <div class="lp-wrap lp-hero-grid">
+      <div>
+        <h1>O fiado da sua loja,<br>cliente por cliente.</h1>
+        <p class="lp-lead">Cadastre seus clientes, registre o que cada um levou e saiba quanto a loja tem a receber. O pão de hoje, pago no mês que vem, sem caderno e sem esquecer ninguém.</p>
+        <div class="lp-actions">
+          <button type="button" class="lp-btn lp-btn-main lp-btn-lg" data-goto="signup">Criar conta da loja</button>
+          <a href="#lp-planos" class="lp-btn lp-btn-ghost lp-btn-lg">Ver planos</a>
+        </div>
+        <p class="lp-note">Para padarias, lanchonetes, mercadinhos, bares e qualquer comércio que vende fiado.</p>
+      </div>
+      <div class="lp-mock" role="img" aria-label="Exemplo da lista de clientes devedores no Acerto">
+        <div class="lp-mock-head"><strong>Clientes e quanto devem</strong><span>Total a receber <b>R$ 75,00</b></span></div>
+        <ul>
+          <li><div><b>Seu João</b><small>Pão francês · vence 05/11</small></div><div class="lp-mock-r">R$ 10,00<i class="lp-b lp-b-pend">Pendente</i></div></li>
+          <li><div><b>Dona Marta</b><small>Pão e leite · vence 14/10</small></div><div class="lp-mock-r">R$ 20,00<i class="lp-b lp-b-near">Próximo</i></div></li>
+          <li><div><b>Carlos</b><small>Salgados · vence 25/10</small></div><div class="lp-mock-r">R$ 45,00<i class="lp-b lp-b-pend">Pendente</i></div></li>
+          <li><div><b>Ana</b><small>Pão de queijo · quitado</small></div><div class="lp-mock-r">R$ 12,00<i class="lp-b lp-b-paid">Pago</i></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-sec" id="lp-recursos">
+    <div class="lp-wrap">
+      <h2>Feito para quem vende fiado</h2>
+      <p class="lp-sub">Você assina o Acerto, cadastra seus clientes e lança o fiado de cada um. O cliente não precisa de conta nem de aplicativo.</p>
+      <div class="lp-two">
+        <div class="lp-panel">
+          <h3>Como fica no dia a dia</h3>
+          <p class="lp-scene"><b>Na padaria.</b> Seu João leva R$ 10 de pão e combina de pagar no mês que vem. Você lança no nome dele, com o vencimento, e o saldo fica guardado.</p>
+          <p class="lp-scene"><b>Na lanchonete.</b> Você cadastra a Dona Marta e anota R$ 20 de pão no nome dela. Quando ela voltar para pagar, você dá baixa.</p>
+        </div>
+        <div class="lp-panel lp-panel-shop">
+          <h3>O que você faz no Acerto</h3>
+          <ul class="lp-ticks">
+            <li>Cadastra cada cliente uma vez e usa sempre</li>
+            <li>Lança o fiado: o que levou, o valor e quando vai pagar</li>
+            <li>Vê quanto cada cliente deve e o total a receber da loja</li>
+            <li>Acompanha os maiores devedores e os próximos vencimentos</li>
+            <li>Dá baixa quando pagam e mantém o histórico de cada cliente</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-sec lp-dark" id="lp-como">
+    <div class="lp-wrap">
+      <h2>Como funciona</h2>
+      <ol class="lp-steps">
+        <li><h3>Crie a conta da loja</h3><p>Cadastro rápido. Você entra e já vê o painel.</p></li>
+        <li><h3>Cadastre seus clientes</h3><p>Coloque o nome de quem compra fiado na sua loja.</p></li>
+        <li><h3>Lance o fiado e dê baixa</h3><p>Anote o que cada um levou e marque como pago quando acertarem a conta.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="lp-sec" id="lp-planos">
+    <div class="lp-wrap">
+      <h2>Planos para a sua loja</h2>
+      <p class="lp-sub">Escolha o plano que cabe na sua loja e no seu bolso.</p>
+      <div class="lp-plans">
+        <div data-plan="basic" class="lp-plan">
+          <h3>BASIC</h3>
+          <p class="lp-price">R$ 24,90<small> / mês</small></p>
+          <p>Para a loja pequena que está saindo do caderno.</p>
+          <ul class="lp-ticks"><li>Até 50 clientes cadastrados</li><li>Lançamento de fiados</li><li>Total a receber</li><li>Histórico completo</li></ul>
+          <button type="button" class="lp-btn lp-btn-dark" data-plan="basic">Começar agora</button>
+        </div>
+        <div data-plan="plus" class="lp-plan lp-plan-pop">
+          <span class="lp-badge">MAIS POPULAR</span>
+          <h3>PLUS</h3>
+          <p class="lp-price">R$ 39,90<small> / mês</small></p>
+          <p>Para a loja que vende fiado todo dia.</p>
+          <ul class="lp-ticks"><li>Clientes ilimitados</li><li>Dashboard com maiores devedores</li><li>Valores a receber por cliente</li><li>Botão para cobrar pelo WhatsApp</li></ul>
+          <button type="button" class="lp-btn lp-btn-dark" data-plan="plus">Começar agora</button>
+        </div>
+        <div data-plan="premium" class="lp-plan">
+          <h3>PREMIUM</h3>
+          <p class="lp-price">R$ 29,90<small> / mês</small></p>
+          <p class="lp-billing">R$ 358,80 cobrados anualmente.</p>
+          <p>Inclui scoring de clientes e relatórios em PDF e Excel, além de tudo do plano mensal.</p>
+          <ul class="lp-ticks">
+            <li>Tudo do plano PLUS</li>
+            <li>Ranking de bons pagadores: nota de pontualidade e limite sugerido para o fiado</li>
+            <li>Extrato do cliente em PDF e Excel, pronto para WhatsApp ou e-mail</li>
+            <li>Fechamento mensal em PDF e Excel para o contador</li>
+            <li>Preço fixo por 12 meses</li>
+          </ul>
+          <button type="button" class="lp-btn lp-btn-dark" data-plan="premium">Começar agora</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-sec lp-faq" id="lp-faq">
+    <div class="lp-wrap">
+      <h2>Dúvidas frequentes</h2>
+      <details><summary>Meu cliente precisa ter conta?</summary><p>Não. Só a loja usa o Acerto. Você cadastra o cliente e lança o fiado dele.</p></details>
+      <details><summary>Preciso instalar alguma coisa?</summary><p>Não. O Acerto abre no navegador, no celular ou no computador.</p></details>
+      <details><summary>Meus dados ficam salvos?</summary><p>Sim. Clientes, fiados e pagamentos ficam neste navegador. Atualizar a página não apaga o que você cadastrou.</p></details>
+      <details><summary>O Acerto cobra ou recebe pelo meu cliente?</summary><p>Não. Ele registra quanto cada cliente deve. O pagamento continua sendo combinado entre você e o cliente.</p></details>
+      <details><summary>Posso trocar de plano depois?</summary><p>Sim. Você pode começar no plano BASIC e passar para o plano PLUS quando a sua carteira de clientes crescer.</p></details>
+    </div>
+  </section>
+
+  <section class="lp-final">
+    <div class="lp-wrap">
+      <h2>Acerte as contas da sua loja sem caderno.</h2>
+      <button type="button" class="lp-btn lp-btn-dark lp-btn-lg" data-goto="signup">Criar conta da loja</button>
+    </div>
+  </section>
+  <footer class="lp-foot"><div class="lp-wrap"><button type="button" class="lp-link" data-goto="login">Já tenho conta</button></div></footer>
+</div>
+
+  <!-- ======= CHECKOUT (assinatura) ======= -->
+  <section class="co" id="screen-checkout" aria-labelledby="co-title">
+    <header class="co-nav">
+      <button type="button" class="co-back" id="co-back"><i class="ic ic-arrow-left" aria-hidden="true"></i> Voltar</button>
+      <img src="assets/img/logo.png" alt="Acerto" class="co-logo">
+      <span data-a11y-slot="header"></span>
+    </header>
+
+    <main class="co-wrap">
+      <h1 class="co-title" id="co-title">Finalizar assinatura</h1>
+      <div class="co-grid">
+        <div class="co-main">
+          <section class="co-card" aria-labelledby="co-methods-title">
+            <h2 id="co-methods-title">Forma de pagamento</h2>
+            <div class="co-methods" role="radiogroup" aria-labelledby="co-methods-title">
+              <label class="co-method">
+                <input type="radio" name="co-method" value="pix" checked>
+                <span class="co-method-body">
+                  <span class="co-method-top"><span class="co-method-name">PIX</span><span class="co-radio" aria-hidden="true"></span></span>
+                  <span class="co-method-logos"><svg class="co-brand-pix" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="#32BCAD" d="M5.283 18.36a3.505 3.505 0 0 0 2.493-1.032l3.6-3.6a.684.684 0 0 1 .946 0l3.613 3.613a3.504 3.504 0 0 0 2.493 1.032h.71l-4.56 4.56a3.647 3.647 0 0 1-5.156 0L4.85 18.36ZM18.428 5.627a3.505 3.505 0 0 0-2.493 1.032l-3.613 3.614a.67.67 0 0 1-.946 0l-3.6-3.6A3.505 3.505 0 0 0 5.283 5.64h-.434l4.573-4.572a3.646 3.646 0 0 1 5.156 0l4.559 4.559ZM1.068 9.422 3.79 6.699h1.492a2.483 2.483 0 0 1 1.744.722l3.6 3.6a1.73 1.73 0 0 0 2.443 0l3.614-3.613a2.482 2.482 0 0 1 1.744-.723h1.767l2.737 2.737a3.646 3.646 0 0 1 0 5.156l-2.736 2.736h-1.768a2.482 2.482 0 0 1-1.744-.722l-3.613-3.613a1.77 1.77 0 0 0-2.444 0l-3.6 3.6a2.483 2.483 0 0 1-1.744.722H3.791l-2.723-2.723a3.646 3.646 0 0 1 0-5.156"/></svg></span>
+                  <span class="co-method-hint">Aprovação imediata</span>
+                </span>
+              </label>
+              <label class="co-method">
+                <input type="radio" name="co-method" value="credit">
+                <span class="co-method-body">
+                  <span class="co-method-top"><span class="co-method-name">Cartão de crédito</span><span class="co-radio" aria-hidden="true"></span></span>
+                  <span class="co-method-logos"><img src="assets/payment/visa.svg" alt="Visa" width="40" height="24"><img src="assets/payment/mastercard.svg" alt="Mastercard" width="40" height="24"><img src="assets/payment/elo.svg" alt="Elo" width="40" height="24"></span>
+                  <span class="co-method-hint">Visa, Mastercard e Elo</span>
+                </span>
+              </label>
+              <label class="co-method" id="co-debit-option" hidden>
+                <input type="radio" name="co-method" value="debit">
+                <span class="co-method-body">
+                  <span class="co-method-top"><span class="co-method-name">Cartão de débito</span><span class="co-radio" aria-hidden="true"></span></span>
+                  <span class="co-method-logos"><img src="assets/payment/visa.svg" alt="Visa" width="40" height="24"><img src="assets/payment/mastercard.svg" alt="Mastercard" width="40" height="24"><img src="assets/payment/elo.svg" alt="Elo" width="40" height="24"></span>
+                  <span class="co-method-hint">Débito na conta</span>
+                </span>
+              </label>
+              <label class="co-method">
+                <input type="radio" name="co-method" value="boleto">
+                <span class="co-method-body">
+                  <span class="co-method-top"><span class="co-method-name">Boleto bancário</span><span class="co-radio" aria-hidden="true"></span></span>
+                  <span class="co-method-logos"><i class="ic ic-barcode co-ic" aria-hidden="true"></i></span>
+                  <span class="co-method-hint">Pagamento em qualquer banco</span>
+                </span>
+              </label>
+            </div>
+          </section>
+
+          <section class="co-card" aria-live="polite">
+            <div class="co-panel" data-panel="pix">
+              <h2>Pagar com PIX</h2>
+              <p>Ao finalizar, você verá o QR Code e o código Pix copia e cola para pagar pelo app do seu banco. O plano é liberado somente depois que o pagamento for confirmado.</p>
+              <div class="co-box"><i class="ic ic-qr-code" aria-hidden="true"></i><span>O QR Code aparece aqui depois de finalizar.</span></div>
+            </div>
+
+            <div class="co-panel" data-panel="card" hidden>
+              <h2 id="co-card-title">Dados do cartão de crédito</h2>
+              <div class="co-brands"><img src="assets/payment/visa.svg" alt="Visa" width="40" height="24"><img src="assets/payment/mastercard.svg" alt="Mastercard" width="40" height="24"><img src="assets/payment/elo.svg" alt="Elo" width="40" height="24"></div>
+              <div class="co-fields">
+                <div class="co-field full">
+                  <label for="co-card-number">Número do cartão</label>
+                  <input type="text" id="co-card-number" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" maxlength="23">
+                </div>
+                <div class="co-field full">
+                  <label for="co-card-name">Nome impresso no cartão</label>
+                  <input type="text" id="co-card-name" autocomplete="cc-name" placeholder="Como está no cartão" maxlength="60">
+                </div>
+                <div class="co-field">
+                  <label for="co-card-exp">Validade</label>
+                  <input type="text" id="co-card-exp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA" maxlength="5">
+                </div>
+                <div class="co-field">
+                  <label for="co-card-cvv">CVV</label>
+                  <input type="text" id="co-card-cvv" inputmode="numeric" autocomplete="cc-csc" placeholder="000" maxlength="4">
+                </div>
+              </div>
+              <p class="co-note"><i class="ic ic-lock co-ic" aria-hidden="true"></i> Os dados do cartão não são armazenados pelo Acerto.</p>
+            </div>
+
+            <div class="co-panel" data-panel="boleto" hidden>
+              <h2>Pagar com boleto</h2>
+              <p>O boleto é gerado depois que você finalizar. O plano é liberado somente depois que o banco confirmar o pagamento.</p>
+              <div class="co-box"><i class="ic ic-barcode" aria-hidden="true"></i><span>O boleto aparece aqui depois de finalizar.</span></div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="co-card co-summary" aria-label="Resumo do plano">
+          <span class="co-plan-tag" id="co-plan-tag">PLUS</span>
+          <h3 class="co-plan-name" id="co-plan-name">PLUS</h3>
+          <p class="co-plan-desc" id="co-plan-desc"></p>
+          <ul class="co-ticks" id="co-plan-ticks"></ul>
+          <div class="co-divider"></div>
+          <div class="co-row"><span>Plano</span><strong id="co-plan-price"></strong></div>
+          <div class="co-total"><span>Total a pagar</span><strong id="co-total"></strong></div>
+          <p class="co-total-note" id="co-total-note"></p>
+          <button type="button" class="co-pay" id="co-pay-btn">Finalizar pagamento</button>
+          <p class="co-status" id="co-status" role="status"></p>
+          <div class="co-secure"><i class="ic ic-shield-check co-ic" aria-hidden="true"></i> Checkout seguro</div>
+        </aside>
+      </div>
+    </main>
+    <footer class="co-foot">Assinatura do Acerto. Ao finalizar, você concorda com os termos de uso.</footer>
+  </section>
+
+<!-- =========================================================
+     TELA: LOGIN
+     ========================================================= -->
+<div class="auth-screen" id="screen-login" aria-label="Login">
+  <div class="auth-card">
+    <button type="button" class="auth-link auth-back" data-goto="landing"><i class="ic ic-arrow-left" aria-hidden="true"></i> Voltar ao início</button>
+    <img src="assets/img/logo-auth.png" alt="Logo do Acerto" class="auth-logo">
+    <h1>Bem-vindo de volta</h1>
+    <p class="auth-sub">Acesse o painel da sua loja para acompanhar clientes, fiados e pagamentos.</p>
+
+    <form id="login-form" novalidate>
+      <div data-a11y-slot="float"></div>
+      <div class="auth-error" id="login-error" role="alert"></div>
+
+      <label for="login-email">E-mail</label>
+      <input type="text" id="login-email" placeholder="seu@email.com" autocomplete="username" inputmode="email">
+
+      <label for="login-senha">Senha</label>
+      <input type="password" id="login-senha" placeholder="Digite sua senha" autocomplete="current-password">
+
+      <a href="#" class="auth-link auth-forgot" id="forgot-link">Esqueci minha senha</a>
+
+      <button type="button" class="auth-btn" id="login-btn">Entrar</button>
+    </form>
+
+    <p class="auth-switch">Ainda não possui uma conta?
+      <button type="button" class="auth-link" data-goto="signup">Cadastre-se</button>
+    </p>
+  </div>
+</div>
+
+<!-- =========================================================
+     TELA: CADASTRO
+     ========================================================= -->
+<div class="auth-screen" id="screen-signup" aria-label="Cadastro">
+  <div class="auth-card">
+    <button type="button" class="auth-link auth-back" data-goto="landing"><i class="ic ic-arrow-left" aria-hidden="true"></i> Voltar ao início</button>
+    <img src="assets/img/logo-auth.png" alt="Logo do Acerto" class="auth-logo">
+    <h1>Que bom te ver!</h1>
+    <p class="auth-sub">Crie uma conta para iniciar um novo mundo de organização</p>
+
+    <form id="signup-form" novalidate>
+      <div data-a11y-slot="float"></div>
+      <div class="auth-error" id="signup-error" role="alert"></div>
+
+      <label for="su-name">Nome</label>
+      <input type="text" id="su-name" placeholder="Seu nome" autocomplete="name" required>
+
+      <label for="su-email">E-mail</label>
+      <input type="email" id="su-email" placeholder="seu@email.com" autocomplete="email" required>
+
+      <label for="su-password">Senha</label>
+      <input type="password" id="su-password" placeholder="Crie uma senha (mín. 8 caracteres, com letras e números)" autocomplete="new-password" required>
+
+      <label for="su-confirm">Confirmar senha</label>
+      <input type="password" id="su-confirm" placeholder="Digite a senha novamente" autocomplete="new-password" required>
+
+      <label for="su-cpf">CPF</label>
+      <input type="text" id="su-cpf" placeholder="000.000.000-00" inputmode="numeric" maxlength="14" required>
+
+      <label for="su-cellphone">Telefone celular</label>
+      <input type="tel" id="su-cellphone" placeholder="(21) 90000-0000" maxlength="15" required>
+
+      <label for="su-phone">Telefone fixo</label>
+      <input type="tel" id="su-phone" placeholder="(21) 0000-0000" maxlength="14" required>
+
+      <label for="su-mother">Nome da mãe</label>
+      <input type="text" id="su-mother" placeholder="Nome da mãe" required>
+
+      <label for="su-sex">Sexo</label>
+      <select id="su-sex" required>
+        <option value="Feminino">Feminino</option>
+        <option value="Masculino">Masculino</option>
+        <option value="Outros">Outros</option>
+      </select>
+
+      <label for="su-address">Endereço</label>
+      <input type="text" id="su-address" placeholder="R. Nome, 00" autocomplete="street-address" required>
+
+      <label for="su-birth">Data de nascimento</label>
+      <input type="date" id="su-birth" required>
+
+      <button type="button" class="auth-btn" id="signup-btn">CRIAR CONTA</button>
+
+      <label class="terms">
+        <input type="checkbox" id="su-terms">
+        <span>Eu concordo com os <a href="#" class="auth-link" id="terms-link">termos de uso</a></span>
+      </label>
+    </form>
+
+    <p class="auth-switch">Já possui uma conta?
+      <button type="button" class="auth-link" data-goto="login">Entrar</button>
+    </p>
+  </div>
+</div>
+
+
+<!-- =========================================================
+     HEADER
+     ========================================================= -->
+<div class="app-shell">
+<header role="banner">
+  <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="header-logo">
+    <img src="assets/img/logo.png" alt="Acerto" class="header-logo-img">
+  </div>
+  <div class="header-spacer"></div>
+  <div class="header-actions">
+    <!-- Usuário -->
+    <div class="user-chip" role="status" aria-live="polite" id="user-chip" tabindex="0" title="Meu perfil" onclick="goToPage('profile')" onkeydown="if(event.key==='Enter')goToPage('profile')">
+      <div class="user-avatar" id="user-avatar"><i class="ic ic-user" aria-hidden="true"></i></div>
+      <span class="user-name" id="user-display">Usuário</span>
+    </div>
+    <span data-a11y-slot="header"></span>
+    <button class="a11y-btn header-logout" id="btn-logout" title="Sair da conta" aria-label="Sair da conta">Sair</button>
+  </div>
+</header>
+
+<div class="body-area">
+
+<!-- OVERLAY -->
+<div class="sidebar-overlay" id="sidebar-overlay" role="presentation"></div>
+
+<!-- =========================================================
+     SIDEBAR
+     ========================================================= -->
+<aside class="sidebar" id="sidebar" role="navigation" aria-label="Menu principal">
+  <nav class="sidebar-nav">
+
+    <div class="nav-section">Início</div>
+    <div class="nav-item active" data-page="home" role="menuitem" tabindex="0">
+      <span class="nav-icon" aria-hidden="true"><i class="ic ic-house" aria-hidden="true"></i></span> Visão Geral
+    </div>
+
+    <div class="nav-section">Clientes</div>
+    <div class="nav-item" data-page="new-client" role="menuitem" tabindex="0">
+      <span class="nav-icon" aria-hidden="true"><i class="ic ic-plus" aria-hidden="true"></i></span> Cadastrar Cliente
+    </div>
+    <div class="nav-item" data-page="clients" role="menuitem" tabindex="0">
+      <span class="nav-icon" aria-hidden="true"><i class="ic ic-users" aria-hidden="true"></i></span> Lista de Clientes
+    </div>
+
+    <div class="nav-section">Fiados</div>
+    <div class="nav-item" data-page="new-reminder" role="menuitem" tabindex="0">
+      <span class="nav-icon" aria-hidden="true"><i class="ic ic-clipboard" aria-hidden="true"></i></span> Registrar Fiado
+    </div>
+    <div class="nav-item" data-page="receivables" role="menuitem" tabindex="0">
+      <span class="nav-icon" aria-hidden="true"><i class="ic ic-money" aria-hidden="true"></i></span> Valores a Receber
+    </div>
+    <div class="nav-item" data-page="next-payments" role="menuitem" tabindex="0">
+      <span class="nav-icon" aria-hidden="true"><i class="ic ic-calendar" aria-hidden="true"></i></span> Próximos Vencimentos
+    </div>
+    <div class="nav-item" data-page="history" role="menuitem" tabindex="0">
+      <span class="nav-icon" aria-hidden="true"><i class="ic ic-bags" aria-hidden="true"></i></span> Histórico de Compras e Pagamentos
+    </div>
+
+    <div class="nav-section">Relatórios</div>
+    <div class="nav-item" data-page="statement" role="menuitem" tabindex="0">
+      <span class="nav-icon" aria-hidden="true"><i class="ic ic-memo" aria-hidden="true"></i></span> Extrato de Clientes
+    </div>
+    <div class="nav-item" data-page="closing" role="menuitem" tabindex="0">
+      <span class="nav-icon" aria-hidden="true"><i class="ic ic-chart" aria-hidden="true"></i></span> Fechamento Mensal
+    </div>
+
+    <div class="nav-section">Sistema</div>
+    <div class="nav-item" data-page="profile" role="menuitem" tabindex="0">
+      <span class="nav-icon" aria-hidden="true"><i class="ic ic-user" aria-hidden="true"></i></span> Meu Perfil
+    </div>
+    <div class="nav-item" data-page="help" role="menuitem" tabindex="0">
+      <span class="nav-icon" aria-hidden="true"><i class="ic ic-question" aria-hidden="true"></i></span> Ajuda
+    </div>
+
+  </nav>
+</aside>
+
+<!-- =========================================================
+     MAIN
+     ========================================================= -->
+<main class="content" id="main-content" role="main">
+
+  <!-- ======= VISÃO GERAL ======= -->
+  <section class="page active" id="page-home" aria-labelledby="home-title">
+    <div class="page-header">
+      <h1 id="home-title">Visão Geral</h1>
+      <p>Quanto você tem a receber e quem está devendo</p>
+    </div>
+    <div class="cards-grid kpi-grid">
+      <div class="card success">
+        <div class="card-icon" aria-hidden="true"><i class="ic ic-credit" aria-hidden="true"></i></div>
+        <div class="card-label">Total em caixa</div>
+        <div class="card-value" id="cx-total">R$ 0,00</div>
+        <div class="card-sub">Dinheiro que já entrou</div>
+      </div>
+      <div class="card primary">
+        <div class="card-icon" aria-hidden="true"><i class="ic ic-money" aria-hidden="true"></i></div>
+        <div class="card-label">Total a receber</div>
+        <div class="card-value" id="st-total">R$ 0,00</div>
+        <div class="card-sub">Soma dos fiados em aberto</div>
+      </div>
+      <div class="card warning">
+        <div class="card-icon" aria-hidden="true"><i class="ic ic-hourglass" aria-hidden="true"></i></div>
+        <div class="card-label">Fiados em aberto</div>
+        <div class="card-value" id="st-count">0</div>
+        <div class="card-sub">Compras ainda não quitadas</div>
+      </div>
+    </div>
+    <div class="quick-actions">
+      <button class="btn btn-primary" onclick="goToPage('new-client')"><i class="ic ic-plus" aria-hidden="true"></i> Cadastrar Cliente</button>
+      <button class="btn btn-outline" onclick="goToPage('new-reminder')"><i class="ic ic-clipboard" aria-hidden="true"></i> Registrar Fiado</button>
+      <button class="btn btn-outline" onclick="goToPage('receivables')"><i class="ic ic-money" aria-hidden="true"></i> Ver Valores a Receber</button>
+    </div>
+    <div class="section-title">Próximos vencimentos</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Cliente</th><th>Descrição</th><th>Vencimento</th><th>Falta receber</th><th>Situação</th></tr></thead>
+        <tbody id="up-body"></tbody>
+      </table>
+    </div>
+    <div class="section-title">Últimos registros</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Data</th><th>Tipo</th><th>Cliente</th><th>Descrição</th><th>Valor</th></tr></thead>
+        <tbody id="recent-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <!-- ======= MEU PERFIL ======= -->
+  <section class="page" id="page-profile" aria-labelledby="profile-title">
+    <button type="button" class="btn btn-outline btn-sm back-btn" onclick="goBack()"><i class="ic ic-arrow-left" aria-hidden="true"></i> Voltar</button>
+    <div class="page-header">
+      <h1 id="profile-title">Meu Perfil</h1>
+      <p>Veja e atualize os dados da sua conta</p>
+    </div>
+    <div class="form-card profile-card" id="pf-card">
+      <div class="profile-head">
+        <div class="profile-avatar" aria-hidden="true"><i class="ic ic-user" aria-hidden="true"></i></div>
+        <div class="profile-info">
+          <div class="profile-name" id="pf-view-name">—</div>
+          <div class="profile-sub" id="pf-view-sub"></div>
+        </div>
+        <div class="profile-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="pf-edit-btn"><i class="ic ic-memo" aria-hidden="true"></i> Editar Perfil</button>
+          <button type="button" class="btn btn-success btn-sm" id="pf-save-btn" hidden><i class="ic ic-floppy" aria-hidden="true"></i> Salvar alterações</button>
+          <button type="button" class="btn btn-outline btn-sm" id="pf-cancel-btn" hidden><i class="ic ic-cross" aria-hidden="true"></i> Cancelar</button>
+        </div>
+      </div>
+      <div class="form-group pf-field">
+        <label for="pf-name">Nome completo</label>
+        <input type="text" id="pf-name" maxlength="80" autocomplete="name" disabled>
+        <small class="pf-err" id="pf-name-err" role="alert"></small>
+      </div>
+      <div class="form-group pf-field">
+        <label for="pf-username">Nome de usuário (aparece no topo)</label>
+        <input type="text" id="pf-username" maxlength="30" placeholder="Ex: joao.loja" autocomplete="username" required disabled>
+        <small class="pf-err" id="pf-username-err" role="alert"></small>
+      </div>
+      <div class="form-group pf-field">
+        <label for="pf-email">E-mail</label>
+        <input type="email" id="pf-email" maxlength="254" autocomplete="email" disabled>
+        <small class="pf-err" id="pf-email-err" role="alert"></small>
+      </div>
+    </div>
+
+    <div class="form-card profile-card pref-card">
+      <h2 class="pref-title">Preferências</h2>
+      <div class="form-group">
+        <label for="pref-theme">Tema</label>
+        <select id="pref-theme">
+          <option value="light">Claro</option>
+          <option value="dark">Escuro</option>
+        </select>
+      </div>
+      <small class="pf-hint">Salvas automaticamente neste navegador e separadas para cada conta.</small>
+    </div>
+  </section>
+
+  <!-- ======= CADASTRAR CLIENTE ======= -->
+  <section class="page" id="page-new-client" aria-labelledby="newclient-title">
+    <button type="button" class="btn btn-outline btn-sm back-btn" onclick="goBack()"><i class="ic ic-arrow-left" aria-hidden="true"></i> Voltar</button>
+    <div class="page-header">
+      <h1 id="newclient-title">Cadastrar Cliente</h1>
+      <p>Cadastre o cliente antes de registrar os fiados dele. Campos com * são obrigatórios.</p>
+    </div>
+    <div class="form-card">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="c-name">Nome *</label>
+          <input type="text" id="c-name" placeholder="Ex: Seu João" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label for="c-whats">WhatsApp *</label>
+          <input type="tel" id="c-whats" placeholder="(21) 99999-9999" inputmode="numeric">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="c-cpf">CPF</label>
+          <input type="text" id="c-cpf" placeholder="000.000.000-00" inputmode="numeric">
+        </div>
+        <div class="form-group">
+          <label for="c-age">Idade</label>
+          <input type="number" id="c-age" placeholder="Ex: 35" min="1" max="120">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="c-street">Rua</label>
+          <input type="text" id="c-street" placeholder="Ex: Rua das Flores">
+        </div>
+        <div class="form-group">
+          <label for="c-number">Número</label>
+          <input type="text" id="c-number" placeholder="Ex: 123">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="c-comp">Complemento</label>
+          <input type="text" id="c-comp" placeholder="Ex: Apto 102">
+        </div>
+        <div class="form-group">
+          <label for="c-bairro">Bairro</label>
+          <input type="text" id="c-bairro" placeholder="Ex: Centro">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="c-city">Cidade</label>
+          <input type="text" id="c-city" placeholder="Ex: Rio de Janeiro">
+        </div>
+        <div class="form-group">
+          <label for="c-uf">UF</label>
+          <input type="text" id="c-uf" placeholder="RJ" maxlength="2">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="c-cep">CEP</label>
+        <input type="text" id="c-cep" placeholder="00000-000" inputmode="numeric" maxlength="9">
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" onclick="saveClient()"><i class="ic ic-floppy" aria-hidden="true"></i> Salvar cliente</button>
+        <button class="btn btn-outline" onclick="clearClientForm()"><i class="ic ic-cross" aria-hidden="true"></i> Limpar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= REGISTRAR FIADO ======= -->
+  <section class="page" id="page-new-reminder" aria-labelledby="reminder-title">
+    <button type="button" class="btn btn-outline btn-sm back-btn" onclick="goBack()"><i class="ic ic-arrow-left" aria-hidden="true"></i> Voltar</button>
+    <div class="page-header">
+      <h1 id="reminder-title">Registrar Fiado</h1>
+      <p>Registre uma compra fiada de um cliente já cadastrado. Campos com * são obrigatórios.</p>
+    </div>
+    <div class="form-card">
+      <datalist id="clients-list"></datalist>
+      <div class="form-group">
+        <label for="r-store">Cliente *</label>
+        <input type="text" id="r-store" list="clients-list" placeholder="Escolha um cliente cadastrado" autocomplete="off">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="r-desc">O que foi comprado *</label>
+          <input type="text" id="r-desc" placeholder="Ex: Pão francês e leite">
+        </div>
+        <div class="form-group">
+          <label for="r-value">Valor (R$) *</label>
+          <input type="number" id="r-value" placeholder="0,00" step="0.01" min="0.01" inputmode="decimal">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="r-date">Data da compra *</label>
+          <input type="date" id="r-date">
+        </div>
+        <div class="form-group">
+          <label for="r-due">Vencimento</label>
+          <input type="date" id="r-due">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="r-obs">Observação</label>
+        <input type="text" id="r-obs" placeholder="Opcional" maxlength="300">
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" onclick="saveReminder()"><i class="ic ic-floppy" aria-hidden="true"></i> Registrar fiado</button>
+        <button class="btn btn-outline" onclick="clearForm()"><i class="ic ic-cross" aria-hidden="true"></i> Limpar</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======= PRÓXIMOS PAGAMENTOS ======= -->
+  <section class="page" id="page-next-payments" aria-labelledby="next-title">
+    <button type="button" class="btn btn-outline back-btn" onclick="goBack()"><i class="ic ic-arrow-left" aria-hidden="true"></i> Voltar</button>
+    <div class="page-header">
+      <h1 id="next-title">Próximos Vencimentos</h1>
+      <p>Fiados com vencimento chegando</p>
+    </div>
+    <div class="cards-grid" id="np-cards"></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Descrição</th><th>Cliente</th><th>Vencimento</th><th>Falta receber</th><th>Urgência</th></tr></thead>
+        <tbody id="np-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ======= HISTÓRICO ======= -->
+  <section class="page" id="page-history" aria-labelledby="hist-title">
+    <div class="page-header">
+      <h1 id="hist-title">Histórico de Compras e Pagamentos</h1>
+      <p>Todas as compras fiadas e os pagamentos recebidos</p>
+    </div>
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="Tipo de registro">
+        <button type="button" class="filter-btn active" data-f="all" aria-pressed="true" onclick="setFilter(this,'all')">Tudo</button>
+        <button type="button" class="filter-btn" data-f="compra" aria-pressed="false" onclick="setFilter(this,'compra')">Compras</button>
+        <button type="button" class="filter-btn" data-f="pagamento" aria-pressed="false" onclick="setFilter(this,'pagamento')">Pagamentos</button>
+      </div>
+      <input type="search" id="search-hist" placeholder="Buscar cliente ou descrição" oninput="filterTable()" aria-label="Buscar no histórico">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Data</th><th>Tipo</th><th>Cliente</th><th>Descrição</th><th>Valor</th><th>Situação</th></tr></thead>
+        <tbody id="hist-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ======= EXTRATO DE CLIENTES ======= -->
+  <section class="page" id="page-statement" aria-labelledby="ex-title">
+    <div class="page-header">
+      <h1 id="ex-title">Extrato de Clientes</h1>
+      <p>Compras, pagamentos e saldo de um cliente em um período</p>
+    </div>
+    <div class="form-card">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="ex-client">Cliente *</label>
+          <input type="text" id="ex-client" list="clients-list" placeholder="Escolha um cliente" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label for="ex-from">Período: de</label>
+          <input type="date" id="ex-from">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="ex-to">até</label>
+          <input type="date" id="ex-to">
+        </div>
+        <div class="form-group form-actions-inline">
+          <button class="btn btn-primary" onclick="generateStatement()"><i class="ic ic-search" aria-hidden="true"></i> Gerar extrato</button>
+        </div>
+      </div>
+    </div>
+    <div class="report" id="ex-out" hidden>
+      <div class="report-head" id="ex-head"></div>
+      <div class="rep-grid" id="ex-totals"></div>
+      <div class="rep-actions">
+        <button class="btn btn-primary" onclick="exportStatementPdf()"><i class="ic ic-floppy" aria-hidden="true"></i> Baixar PDF</button>
+        <button class="btn btn-outline" onclick="exportStatementXlsx()"><i class="ic ic-floppy" aria-hidden="true"></i> Baixar Excel</button>
+        <button class="btn btn-wa" onclick="shareStatementWhatsApp()"><i class="ic ic-chat" aria-hidden="true"></i> Enviar pelo WhatsApp</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Data</th><th>Tipo</th><th>Descrição</th><th>Valor</th><th>Situação</th></tr></thead>
+          <tbody id="ex-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= FECHAMENTO MENSAL ======= -->
+  <section class="page" id="page-closing" aria-labelledby="cl-title">
+    <div class="page-header">
+      <h1 id="cl-title">Fechamento Mensal</h1>
+      <p>Resumo do mês para controle e para enviar ao contador</p>
+    </div>
+    <div class="form-card">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="cl-month">Mês</label>
+          <select id="cl-month" onchange="renderClosing()"></select>
+        </div>
+        <div class="form-group">
+          <label for="cl-year">Ano</label>
+          <input type="number" id="cl-year" min="2000" max="2100" onchange="renderClosing()">
+        </div>
+      </div>
+    </div>
+    <div class="report" id="cl-out" hidden>
+      <div class="rep-grid" id="cl-summary"></div>
+      <div class="rep-actions">
+        <button class="btn btn-primary" onclick="exportClosingPdf()"><i class="ic ic-floppy" aria-hidden="true"></i> Exportar PDF</button>
+        <button class="btn btn-outline" onclick="exportClosingXlsx()"><i class="ic ic-floppy" aria-hidden="true"></i> Exportar Excel</button>
+      </div>
+      <div class="section-title">Entradas: pagamentos recebidos</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Data</th><th>Cliente</th><th>Valor</th></tr></thead>
+          <tbody id="cl-pay-body"></tbody>
+        </table>
+      </div>
+      <div class="section-title">Dívidas em aberto no fim do mês</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Cliente</th><th>Valor</th></tr></thead>
+          <tbody id="cl-debt-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+
+    <!-- ======= DASHBOARD ADMIN ======= -->
+  
+
+  <!-- ======= VALORES A RECEBER ======= -->
+  <section class="page" id="page-receivables" aria-labelledby="rec-title">
+    <button type="button" class="btn btn-outline back-btn" onclick="goBack()"><i class="ic ic-arrow-left" aria-hidden="true"></i> Voltar</button>
+    <div class="page-header">
+      <h1 id="rec-title">Valores a Receber</h1>
+      <p>Detalhamento de todas as pendências dos clientes</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Cliente</th><th>Última Compra</th><th>Compras em Aberto</th><th>Total Pendente</th><th>Status</th></tr></thead>
+        <tbody id="rec-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ======= LISTA DE CLIENTES ======= -->
+  <section class="page" id="page-clients" aria-labelledby="cli-title">
+    <div class="page-header">
+      <h1 id="cli-title">Lista de Clientes</h1>
+      <p>Quem já comprou, quanto deve e como cobrar</p>
+    </div>
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="Filtrar clientes">
+        <button type="button" class="filter-btn active" data-f="all" aria-pressed="true" onclick="setClientFilter('all')">Todos</button>
+        <button type="button" class="filter-btn" data-f="open" aria-pressed="false" onclick="setClientFilter('open')">Com fiado em aberto</button>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="goToPage('new-client')"><i class="ic ic-plus" aria-hidden="true"></i> Cadastrar Cliente</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Cliente</th><th>WhatsApp</th><th>Endereço</th><th>Em aberto</th><th>Situação e ações</th></tr></thead>
+        <tbody id="clients-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <!-- ======= AJUDA ======= -->
+  <section class="page" id="page-help" aria-labelledby="help-title">
+    <div class="page-header">
+      <h1 id="help-title">Ajuda</h1>
+      <p>Como usar o Acerto e respostas para dúvidas comuns</p>
+    </div>
+    <div class="form-card">
+      <h2 class="pref-title">Como usar</h2>
+      <ol class="help-steps">
+        <li><b>Cadastre o cliente</b> em CLIENTES &gt; Cadastrar Cliente. Nome e WhatsApp são obrigatórios.</li>
+        <li><b>Registre o fiado</b> em FIADOS &gt; Registrar Fiado, escolhendo o cliente.</li>
+        <li><b>Receba os pagamentos</b> em Valores a Receber ou em Lista de Clientes. O pagamento abate primeiro as compras mais antigas.</li>
+        <li><b>Gere relatórios</b> em RELATÓRIOS: o extrato de um cliente ou o fechamento do mês, em PDF ou Excel.</li>
+      </ol>
+    </div>
+    <div class="form-card">
+      <h2 class="pref-title">Perguntas frequentes</h2>
+      <details class="faq-item"><summary>Os dados ficam salvos?</summary>
+        <p>Sim. Os dados ficam salvos neste navegador, separados por conta, e continuam depois de atualizar a página ou fechar o navegador. Eles não são enviados para a internet.</p></details>
+      <details class="faq-item"><summary>Posso usar no celular?</summary>
+        <p>Sim. O sistema funciona em computador, tablet e celular.</p></details>
+      <details class="faq-item"><summary>Como faço login?</summary>
+        <p>Entre com o e-mail e a senha da conta criada neste navegador. A recuperação de senha ainda não está disponível.</p></details>
+      <details class="faq-item"><summary>Posso receber mais do que o cliente deve?</summary>
+        <p>Não. O valor recebido não pode passar do que falta receber.</p></details>
+    </div>
+  </section>
+
+
+
+
+</main><!-- /main -->
+</div><!-- /body-area -->
+</div><!-- /app-shell -->
+
+<!-- Toast container -->
+<div class="toast-container" id="toast-container" role="status" aria-live="polite"></div>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<div class="modal-ov" id="pay-modal" hidden>
+  <div class="form-card modal-card" role="dialog" aria-modal="true" aria-labelledby="pay-title">
+    <h2 id="pay-title" style="font-size:var(--fs-lg);margin-bottom:10px;">Registrar pagamento</h2>
+    <p id="pay-info" style="margin-bottom:14px;"></p>
+    <div class="form-group">
+      <label for="pay-value">Valor recebido (R$)</label>
+      <input type="number" id="pay-value" min="0.01" step="0.01" placeholder="0,00">
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-primary" id="pay-ok">Registrar pagamento</button>
+      <button type="button" class="btn btn-success" id="pay-all"><i class="ic ic-check" aria-hidden="true"></i> Dar baixa (quitar tudo)</button>
+      <button type="button" class="btn btn-outline" id="pay-cancel">Cancelar</button>
+    </div>
+  </div>
+</div>
+<div class="modal-ov" id="edit-modal" hidden>
+  <div class="form-card modal-card" role="dialog" aria-modal="true" aria-labelledby="edit-title">
+    <h2 id="edit-title" style="font-size:var(--fs-lg);margin-bottom:4px;">Editar fiado</h2>
+    <p id="edit-info" style="margin-bottom:14px;color:var(--text-muted);font-size:var(--fs-sm);"></p>
+    <div class="form-group"><label for="e-desc">Descrição *</label><input type="text" id="e-desc" maxlength="120"></div>
+    <div class="form-group"><label for="e-value">Valor (R$) *</label><input type="number" id="e-value" min="0.01" step="0.01"></div>
+    <div class="form-group"><label for="e-date">Data da compra *</label><input type="date" id="e-date" min="2000-01-01" max="2100-12-31"></div>
+    <div class="form-group"><label for="e-due">Data de vencimento</label><input type="date" id="e-due" min="2000-01-01" max="2100-12-31"></div>
+    <div class="form-group"><label for="e-obs">Observações</label><input type="text" id="e-obs" maxlength="300"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-primary" id="edit-ok"><i class="ic ic-floppy" aria-hidden="true"></i> Salvar alterações</button>
+      <button type="button" class="btn btn-outline" id="edit-cancel">Cancelar</button>
+    </div>
+  </div>
+</div>
+<script src="js/navigation.js"></script>
+<script src="js/user.js"></script>
+<script src="js/data.js"></script>
+<script src="js/forms.js"></script>
+<script src="js/payments.js"></script>
+<script src="js/edit.js"></script>
+<script src="js/whatsapp.js"></script>
+<script src="js/screens.js"></script>
+<script src="js/home-cards.js"></script>
+<script src="js/export.js"></script>
+<script src="js/reports.js"></script>
+<script src="js/init.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/checkout.js"></script>
+<script src="js/accessibility.js"></script>
+</body>
+</html>

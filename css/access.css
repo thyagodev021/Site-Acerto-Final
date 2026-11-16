@@ -1,0 +1,36 @@
+/* ============================================================
+   PAINEL DE ACESSIBILIDADE: um botão que abre um menu pequeno.
+   ============================================================ */
+.a11y-menu { position: relative; display: inline-flex; flex: none; }
+.a11y-trigger {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; background: transparent; color: #fff;
+  border: 1px solid rgba(255,255,255,.25); border-radius: 8px; cursor: pointer;
+}
+.a11y-trigger:hover, .a11y-trigger[aria-expanded="true"] { background: rgba(245,168,0,.22); border-color: var(--primary); }
+.a11y-trigger:focus-visible, .a11y-panel button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.a11y-trigger .ic { width: 20px; height: 20px; }
+.a11y-panel {
+  position: fixed; top: 72px; right: 12px; z-index: 1000;
+  width: 240px; max-width: calc(100vw - 24px); padding: 8px;
+  background: #1A1B22; color: #fff; opacity: 1;
+  border: 1px solid rgba(255,255,255,.18); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.45);
+}
+.a11y-panel[hidden] { display: none; }
+.a11y-head { white-space: nowrap; display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 8px; font-size: 13px; color: #CFCFD6; }
+.a11y-pct { font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+.a11y-panel button {
+  white-space: nowrap; min-width: 0;
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px;
+  background: transparent; color: #fff; border: 0; border-radius: 6px; cursor: pointer;
+  font: inherit; font-size: 14px; text-align: left;
+}
+.a11y-panel button:hover:not(:disabled) { background: rgba(245,168,0,.18); }
+.a11y-panel button:disabled { opacity: .35; cursor: not-allowed; }
+.a11y-panel button[aria-pressed="true"] { color: var(--primary); font-weight: 700; }
+.a11y-panel .ic { width: 18px; height: 18px; }
+.a11y-float { position: absolute; top: 14px; right: 16px; z-index: 10; }
+.a11y-float .a11y-panel { right: 12px; }
+/* o menu fica acima do conteúdo da landing enquanto estiver aberto */
+.lp-nav:has(.a11y-panel:not([hidden])) { z-index: 1000; }
+@media (max-width: 560px) { .header-logo-img { height: 26px; } }
